@@ -1,0 +1,19 @@
+name: Agent Skill CI
+description: Check agent skills for metadata issues and risky instruction patterns.
+author: Agent Skill CI contributors
+inputs:
+  path:
+    description: File or directory to scan. Directories are scanned recursively for SKILL.md.
+    required: false
+    default: .
+  format:
+    description: Output format, either annotations or json.
+    required: false
+    default: annotations
+  fail-on:
+    description: Minimum severity that fails the action (error, warning, or info).
+    required: false
+    default: warning
+runs:
+  using: node20
+  main: src/cli.js

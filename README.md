@@ -1,5 +1,7 @@
 # Agent Skill CI
 
+[![CI](https://github.com/vanmassey/agent-skill-ci/actions/workflows/ci.yml/badge.svg)](https://github.com/vanmassey/agent-skill-ci/actions/workflows/ci.yml)
+
 Lint agent skills before you rely on them. Agent Skill CI checks `SKILL.md` files for required metadata and instruction patterns that deserve a human review. It runs locally or as a GitHub Action and has no runtime dependencies.
 
 ## Quick start
@@ -59,6 +61,15 @@ agent-skill-ci [--path <file-or-directory>] [--format text|json|annotations] [--
 ```
 
 `--format annotations` is available for GitHub Actions command annotations. `--format json` emits machine-readable files, findings, and counts.
+
+## Tests
+
+Run the automated tests and example check with Node.js 20 or newer:
+
+```sh
+npm test
+npm run check
+```
 
 ## Development
 

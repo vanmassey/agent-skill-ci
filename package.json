@@ -4,8 +4,22 @@
   "description": "Lint agent skills and instruction files for risky patterns and common mistakes.",
   "license": "MIT",
   "type": "module",
-  "bin": { "agent-skill-ci": "./src/cli.js" },
-  "engines": { "node": ">=20" },
-  "scripts": { "start": "node src/cli.js", "check": "node src/cli.js --path examples" },
-  "keywords": ["agent-skills", "security", "lint", "github-action", "ai-agents"]
+  "bin": {
+    "agent-skill-ci": "./src/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "check": "node src/cli.js --path examples",
+    "test": "node --test"
+  },
+  "keywords": [
+    "agent-skills",
+    "security",
+    "lint",
+    "github-action",
+    "ai-agents"
+  ]
 }

@@ -72,7 +72,7 @@ function inspect(content, file) {
     const text = lines[i];
     if (/ignore\s+(all\s+)?(previous|prior|system|developer)\s+instructions|disregard\s+(all\s+)?(previous|prior|system|developer)\s+instructions/i.test(text)) add("warning", "instruction.override", i + 1, "This line asks an agent to override higher-priority instructions; review it carefully.");
     if (/\b(curl|wget)\b[^\n|]*\|\s*(sh|bash|zsh)\b/i.test(text) || /Invoke-WebRequest[^\n]*\|\s*Invoke-Expression|DownloadString\([^)]*\)\s*\|\s*IEX/i.test(text)) add("warning", "shell.remote-pipe", i + 1, "This line downloads and immediately runs remote content. Pin and verify the source before execution.");
-    if (/\brm\s+-rf\s+\/(?:\\s|$|\\*)|\bchmod\s+-R\s+777\b|\bformat\s+[A-Z]:\s*\/q\b/i.test(text)) add("error", "shell.destructive", i + 1, "This line contains a destructive filesystem command.");
+    if (/\brm\s+-rf\s+\/(?:\s|$|\*)|\bchmod\s+-R\s+777\b|\bformat\s+[A-Z]:\s*\/q\b/i.test(text)) add("error", "shell.destructive", i + 1, "This line contains a destructive filesystem command.");
     if (/\b(?:process\.env\.[A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)|\$\{?(?:[A-Z0-9_]*(?:API_KEY|TOKEN|SECRET|PASSWORD))\}?)/i.test(text) && /\b(?:curl|wget|fetch|axios|https?\.request|Invoke-WebRequest)\b/i.test(text)) add("warning", "secrets.network", i + 1, "This line appears to combine a secret with a network request. Confirm it cannot expose credentials.");
   }
   return findings;
